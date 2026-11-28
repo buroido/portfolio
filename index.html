@@ -3,23 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>USAMI TSUBASA</title>
+    <title>宇佐見 飛翔 | ポートフォリオ</title>
     <meta
       name="description"
       content="情報系大学院生のポートフォリオ。研究（活動的な休憩の効果要因分析）・プロダクト開発・スキルを紹介します。"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- ===== ナビ ===== -->
     <header class="nav">
       <div class="nav__inner">
-        <a href="#top" class="nav__logo">USAMI TSUBASA</a>
-        <nav class="nav__links">
+        <a href="#top" class="nav__logo">宇佐見 飛翔</a>
+        <nav class="nav__links" aria-label="ページ内の移動">
           <a href="#about">自己紹介</a>
           <a href="#education">学歴</a>
           <a href="#research">研究</a>
-          <a href="#products">プロダクト</a>
+          <a href="#products">制作物</a>
           <a href="#skills">スキル</a>
           <a href="#contact">連絡先</a>
         </nav>
@@ -29,365 +31,210 @@
     <!-- ===== ヒーロー ===== -->
     <section id="top" class="hero">
       <div class="hero__inner">
-        <div class="hero__main">
-          <p class="hero__eyebrow">
-            関西学院大学 理工学研究科 情報工学専攻 修士課程
-          </p>
-          <h1 class="hero__title">宇佐見 飛翔</h1>
+        <div>
+          <p class="hero__affil">関西学院大学 理工学研究科 情報工学専攻 修士課程</p>
+          <h1 class="hero__name"><span class="hero__name-ja">宇佐見 飛翔</span><span class="hero__name-en" lang="en">Usami Tsubasa</span></h1>
+
           <p class="hero__lead">
-            「休み方」をデザインする研究と、ゲームやツールのプロダクト開発に取り組んでいます。<br />
+            「休み方」をデザインする研究と、ゲームやツールのプロダクト開発に取り組んでいます。
           </p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="#products">プロダクトを見る</a>
+            <a class="btn btn--primary" href="works/index.html">制作物を見る</a>
             <a class="btn btn--ghost" href="#research">研究を見る</a>
           </div>
-          <div class="hero__links">
-            <a href="https://github.com/buroido" target="_blank" rel="noopener"
-              >GitHub</a
-            >
-            <a
-              href="https://protopedia.net/prototype/7729"
-              target="_blank"
-              rel="noopener"
-              >ProtoPedia</a
-            >
-            <a
-              href="https://www.youtube.com/@%E5%AE%87%E4%BD%90%E8%A6%8B%E3%81%A4%E3%81%B0%E3%81%95"
-              target="_blank"
-              rel="noopener"
-              >YouTube</a
-            >
-            <a href="mailto:ilc54614@kwansei.ac.jp">Email</a>
-          </div>
-  </div>
+          <p class="hero__links">
+            <a href="https://github.com/buroido" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://protopedia.net/prototype/7729" target="_blank" rel="noopener">ProtoPedia</a>
+            <a href="https://www.youtube.com/@%E5%AE%87%E4%BD%90%E8%A6%8B%E3%81%A4%E3%81%B0%E3%81%95" target="_blank" rel="noopener">YouTube</a>
+            <a href="mailto:ilc54614@kwansei.ac.jp">メール</a>
+          </p>
+        </div>
 
         <figure class="hero__award">
-          <img
-            src="award-ec2026.jpg"
-            alt="EC2026 一般セッション優秀賞の賞状を持つ宇佐見飛翔"
-            width="800"
-            height="1215"
-          />
-          <figcaption class="hero__award-caption">
-            <span class="hero__award-badge">受賞</span>
+          <img src="award-ec2026.jpg" alt="EC2026 一般セッション優秀賞の賞状を持つ宇佐見飛翔" width="800" height="1215" />
+          <figcaption>
             <span class="hero__award-name">一般セッション優秀賞</span>
-            <span class="hero__award-venue">
-              <a
-                href="https://ec2026.entcomp.org/award/"
-                target="_blank"
-                rel="noopener"
-                >エンタテインメントコンピューティング2026（EC2026）</a
-              ><br />2026年9月・京都産業大学
-            </span>
+            <a href="https://ec2026.entcomp.org/award/" target="_blank" rel="noopener">エンタテインメントコンピューティング2026（EC2026）</a><br />
+            2026年9月・京都産業大学
           </figcaption>
         </figure>
       </div>
     </section>
 
     <main>
-      <!-- ===== About ===== -->
+      <!-- ===== 自己紹介 ===== -->
       <section id="about" class="section">
         <div class="container">
-          <h2 class="section__title">自己紹介</h2>
+          <h2 class="section__title"><span class="section__en" lang="en">About</span>自己紹介</h2>
           <p class="section__text">
-            作業の合間の「活動的な休憩」が持つどのような要素が気分転換や疲労からの回復につながるのかを、
-            質的に分析・整理する研究に取り組んでいます。
+            作業の合間の「活動的な休憩」が持つどのような要素が気分転換や疲労からの回復につながるのかを、質的に分析・整理する研究に取り組んでいます。
           </p>
           <p class="section__text">
             ゲーム・エンタメに関するものづくりや、ITによる課題解決に関心があり、研究と関わりの深いプロダクト開発にも取り組んでいます。
           </p>
           <p class="section__text">
-            趣味はゲーム・ボードゲーム・TRPG・読書・イラスト・動画編集・アクセサリー作りなど。
-            「遊ぶこと」と「つくること」の両方が好きです。
+            趣味はゲーム・ボードゲーム・TRPG・読書・イラスト・動画編集・アクセサリー作りなどです。「遊ぶこと」と「つくること」の両方が好きです。
           </p>
         </div>
       </section>
 
       <!-- ===== 学歴 ===== -->
-      <section id="education" class="section">
+      <section id="education" class="section section--alt">
         <div class="container">
-          <h2 class="section__title">学歴</h2>
-          <ul class="pub">
-            <li class="pub__item">
-              <span class="pub__year">2022.04</span>
-              <div>
-                <p class="pub__link">関西学院大学 工学部 情報工学課程 入学</p>
-                <p class="pub__venue">2026年3月 卒業</p>
-              </div>
+          <h2 class="section__title"><span class="section__en" lang="en">Education</span>学歴</h2>
+          <ol class="timeline">
+            <li>
+              <time datetime="2022-04">2022年4月</time>
+              <div>関西学院大学 工学部 情報工学課程 入学<small>2026年3月 卒業</small></div>
             </li>
-            <li class="pub__item">
-              <span class="pub__year">2026.04</span>
-              <div>
-                <p class="pub__link">
-                  関西学院大学 理工学研究科 情報工学専攻 入学
-                </p>
-                <p class="pub__venue">2028年3月 修了見込み</p>
-              </div>
+            <li>
+              <time datetime="2026-04">2026年4月</time>
+              <div>関西学院大学 理工学研究科 情報工学専攻 入学<small>2028年3月 修了見込み</small></div>
             </li>
-          </ul>
+          </ol>
         </div>
       </section>
 
       <!-- ===== 研究 ===== -->
-      <section id="research" class="section section--alt">
+      <section id="research" class="section">
         <div class="container">
-          <h2 class="section__title">研究業績</h2>
+          <h2 class="section__title"><span class="section__en" lang="en">Research</span>研究</h2>
+          <dl class="research-theme">
+            <dt>所属研究室</dt>
+            <dd><a href="https://ist.ksc.kwansei.ac.jp/~katayose/" target="_blank" rel="noopener">片寄研究室</a></dd>
+            <dt>研究テーマ</dt>
+            <dd class="is-theme">メンタル版アクティブレストに向けた活動型休憩の要素抽出 ― ゲーム休憩を事例とした探索的検討</dd>
+          </dl>
           <p class="section__text">
-            所属研究室：<a
-              href="https://ist.ksc.kwansei.ac.jp/~katayose/"
-              target="_blank"
-              rel="noopener"
-              >片寄研究室</a
-            ><br />
-            研究テーマ：<strong
-              >メンタル版アクティブレストに向けた活動型休憩の要素抽出 ―
-              ゲーム休憩を事例とした探索的検討</strong
-            ><br />
             作業の合間の「活動的な休憩」がもつどのような要素が気分転換や疲労からの回復につながるのかを質的に分析・整理しています。
           </p>
 
-          <h3 class="sub__title">受賞</h3>
-          <ul class="honor">
-            <li class="honor__item">
-              <span class="honor__year">2026.09</span>
-              <div>
-                <p class="honor__name">
-                  エンタテインメントコンピューティング2026（EC2026）
-                  一般セッション優秀賞
-                </p>
-                <p class="honor__detail">
-                  「メンタル版アクティブレストに向けた活動型休憩の要素抽出：ゲーム休憩を事例とした探索的検討」に対して受賞。主催：情報処理学会
-                  EC研究会（2026年9月1日〜3日・京都産業大学）
-                  <a
-                    href="https://ec2026.entcomp.org/award/"
-                    target="_blank"
-                    rel="noopener"
-                    >[表彰一覧]</a
-                  >
-                </p>
-                <p class="honor__detail">
-                  本受賞は<strong>関西学院大学の研究活動ニュースでも紹介されました。</strong>
-                  <a
-                    href="https://www.kwansei.ac.jp/research-activity/news/03182.html"
-                    target="_blank"
-                    rel="noopener"
-                    >[大学ニュース]</a
-                  >
-                </p>
-              </div>
-            </li>
-          </ul>
+          <h3 class="sub__title" style="margin-top: 44px">受賞</h3>
+          <div class="award">
+            <p class="award__title"><time datetime="2026-09">2026年9月</time>エンタテインメントコンピューティング2026（EC2026）一般セッション優秀賞</p>
+            <p>
+              「メンタル版アクティブレストに向けた活動型休憩の要素抽出：ゲーム休憩を事例とした探索的検討」に対して受賞しました。主催：情報処理学会 EC研究会（2026年9月1日〜3日・京都産業大学）<a href="https://ec2026.entcomp.org/award/" target="_blank" rel="noopener">表彰一覧</a>
+            </p>
+            <p>
+              本受賞は関西学院大学の研究活動ニュースでも紹介されました。<a href="https://www.kwansei.ac.jp/research-activity/news/03182.html" target="_blank" rel="noopener">大学のニュース</a>
+            </p>
+          </div>
 
           <h3 class="sub__title">学会発表</h3>
           <ol class="cite">
-            <li class="cite__item">
-              <span class="cite__authors"
-                ><strong>宇佐見飛翔</strong>, 丸山礼華, 栗原一貴, 片寄晴弘</span
-              >.
-              「メンタル版アクティブレストに向けた活動型休憩の要素抽出：ゲーム休憩を事例とした探索的検討」,
-              エンタテインメントコンピューティング2026（EC2026）論文集, pp.229-238,
-              2026.
+            <li>
+              <span class="cite__authors"><strong>宇佐見飛翔</strong>, 丸山礼華, 栗原一貴, 片寄晴弘</span>.「メンタル版アクティブレストに向けた活動型休憩の要素抽出：ゲーム休憩を事例とした探索的検討」, エンタテインメントコンピューティング2026（EC2026）論文集, pp.229-238, 2026.
               <span class="cite__award">一般セッション優秀賞</span>
-              <a
-                class="cite__pdf"
-                href="papers/ec2026-sympo.pdf"
-                target="_blank"
-                rel="noopener"
-                >[PDF]</a
-              >
+              <a href="papers/ec2026-sympo.pdf" target="_blank" rel="noopener">PDF</a>
             </li>
-            <li class="cite__item">
-              <span class="cite__authors"
-                ><strong>宇佐見飛翔</strong>, 丸山礼華, 栗原一貴, 片寄晴弘</span
-              >.
-              「ゲーム休憩体験の質的分析にもとづくメンタル版アクティブレストデザインの検討」,
-              情報処理学会研究報告エンタテインメントコンピューティング（EC）,
-              Vol.2026-EC-79, No.5, pp.1-8, 2026.
-              <a
-                class="cite__pdf"
-                href="papers/ec2026-79.pdf"
-                target="_blank"
-                rel="noopener"
-                >[PDF]</a
-              >
+            <li>
+              <span class="cite__authors"><strong>宇佐見飛翔</strong>, 丸山礼華, 栗原一貴, 片寄晴弘</span>.「ゲーム休憩体験の質的分析にもとづくメンタル版アクティブレストデザインの検討」, 情報処理学会研究報告エンタテインメントコンピューティング（EC）, Vol.2026-EC-79, No.5, pp.1-8, 2026.
+              <a href="papers/ec2026-79.pdf" target="_blank" rel="noopener">PDF</a>
             </li>
-            <li class="cite__item">
-              <span class="cite__authors"
-                ><strong>宇佐見飛翔</strong>, 丸山礼華, 栗原一貴, 片寄晴弘</span
-              >. 「ゲームを用いたメンタル版アクティブレストデザインの検討」,
-              エンタテインメントコンピューティングシンポジウム2025論文集,
-              pp.426-429, 2025.
-              <a
-                class="cite__pdf"
-                href="papers/ec2025-sympo.pdf"
-                target="_blank"
-                rel="noopener"
-                >[PDF]</a
-              >
+            <li>
+              <span class="cite__authors"><strong>宇佐見飛翔</strong>, 丸山礼華, 栗原一貴, 片寄晴弘</span>.「ゲームを用いたメンタル版アクティブレストデザインの検討」, エンタテインメントコンピューティングシンポジウム2025論文集, pp.426-429, 2025.
+              <a href="papers/ec2025-sympo.pdf" target="_blank" rel="noopener">PDF</a>
             </li>
-            <li class="cite__item">
-              <span class="cite__authors"
-                ><strong>宇佐見飛翔</strong>, 平野砂峰旅, 片寄晴弘</span
-              >.
-              「クロスノーツ：異なったインターフェースによって対戦可能な音楽ゲーム」,
-              情報処理学会研究報告エンタテインメントコンピューティング（EC）,
-              Vol.2025-EC-75, No.17, pp.1-4, 2025.
-              <a
-                class="cite__pdf"
-                href="papers/ec2025-75.pdf"
-                target="_blank"
-                rel="noopener"
-                >[PDF]</a
-              >
+            <li>
+              <span class="cite__authors"><strong>宇佐見飛翔</strong>, 平野砂峰旅, 片寄晴弘</span>.「クロスノーツ：異なったインターフェースによって対戦可能な音楽ゲーム」, 情報処理学会研究報告エンタテインメントコンピューティング（EC）, Vol.2025-EC-75, No.17, pp.1-4, 2025.
+              <a href="papers/ec2025-75.pdf" target="_blank" rel="noopener">PDF</a>
             </li>
           </ol>
 
           <h3 class="sub__title">所属学会</h3>
-          <p class="section__text">
-            情報処理学会 エンタテインメントコンピューティング研究会（SIGEC）
-          </p>
+          <p class="section__text">情報処理学会 エンタテインメントコンピューティング研究会（SIGEC）</p>
         </div>
       </section>
 
-      <!-- ===== プロダクト ===== -->
-      <section id="products" class="section">
+      <!-- ===== 制作物 ===== -->
+      <section id="products" class="section section--alt">
         <div class="container">
-          <h2 class="section__title">プロダクト</h2>
-          <div class="cards">
-            <div class="card card--product">
-              <h3 class="card__title">ブレイクゲート</h3>
-              <p class="card__tag">Python / PyQt</p>
+          <h2 class="section__title"><span class="section__en" lang="en">Works</span>制作物</h2>
+
+          <article class="feature">
+            <a class="feature__img" href="works/breakgate.html" tabindex="-1" aria-hidden="true">
+              <img src="images/breakgate/preview.jpg" alt="" width="1590" height="975" loading="lazy" />
+            </a>
+            <div>
+              <p class="feature__tech">Python / PyQt</p>
+              <h3 class="feature__title"><a href="works/breakgate.html">ブレイクゲート</a></h3>
               <p>
-                「休憩を忘れて作業し続ける」「タイマーを無視してしまう」という課題に着目し、先行研究の知見をもとに要件を整理。
-                作業中もバックグラウンドでゲームが自動進行し、<strong>内発的動機から自然な休憩移行を促す仕組み</strong>を設計・開発しました。
+                「休憩を忘れて作業し続ける」「タイマーを無視してしまう」という課題に着目し、先行研究の知見をもとに要件を整理しました。作業中もバックグラウンドでゲームが自動進行し、内発的動機から自然な休憩移行を促す仕組みを設計・開発しました。ヒーローズ・リーグ2025に出展しました。
               </p>
-              <p>
-                休憩の終わり際にも仕掛けがあり、残り1分になるとゲーム画面が徐々に透明になって作業画面が透けて見えます。
-                ブツ切りに終わらせず<strong>自然に作業へ戻れるように</strong>しました。ヒーローズ・リーグ2025に出展。
-              </p>
-              <div class="video">
-                <iframe
-                  src="https://www.youtube.com/embed/J63iC3cDdlc"
-                  title="ブレイクゲート デモ動画"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="card__links">
-                <a
-                  class="card__link"
-                  href="https://github.com/buroido/breakgate"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  GitHubで見る →
-                </a>
-                <a
-                  class="card__link"
-                  href="https://protopedia.net/prototype/7729"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  ProtoPediaで見る →
-                </a>
-              </div>
+              <a class="feature__more" href="works/breakgate.html">詳しく見る</a>
             </div>
-            <div class="card card--product">
-              <h3 class="card__title">クロスノーツ</h3>
-              <p class="card__tag">Python / pygame / GRU（TensorFlow）</p>
+          </article>
+
+          <article class="feature">
+            <a class="feature__img" href="works/cross-notes.html" tabindex="-1" aria-hidden="true">
+              <img src="images/cross-notes/battle.jpg" alt="" width="1280" height="800" loading="lazy" />
+            </a>
+            <div>
+              <p class="feature__tech">Python / pygame / GRU（TensorFlow）</p>
+              <h3 class="feature__title"><a href="works/cross-notes.html">クロスノーツ</a></h3>
               <p>
-                読み込んだ曲から譜面を自動生成する音楽ゲーム。
-                <strong>MIDIデータさえあればどんな曲でも遊べます。</strong>
-                操作感の異なる2つのプレイスタイルを実装し、2人プレイでは両者を混ぜて対戦できます。
-                情報処理学会EC研究会で研究発表を行いました。
+                読み込んだ曲から譜面を自動生成する音楽ゲームです。操作感の異なる2つのプレイスタイルを実装し、2人プレイでは両者を混ぜて対戦できます。レーン配置は実譜面を教師に学習させたGRUで決め、次レーンの的中率は、一次マルコフ連鎖の 50.4% を上回る 67.9% になりました。情報処理学会EC研究会で研究発表を行いました。
               </p>
-              <p>
-                レーン配置は当初は乱数だったため、よりリアルな譜面で遊べるようGRUで実装。
-                実譜面を教師に学習させることで、<strong>人間の手に近い譜面を生成できるように</strong>なりました
-                （次レーンの的中率 43.3% → 67.9%）。
-              </p>
-              <div class="video">
-                <iframe
-                  src="https://www.youtube.com/embed/Ce_YUEbF37Q"
-                  title="クロスノーツ デモ動画"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="card__links">
-                <a
-                  class="card__link"
-                  href="https://github.com/buroido/cross-notes"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  GitHubで見る →
-                </a>
-                <a
-                  class="card__link"
-                  href="papers/ec2025-75.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  発表資料を見る（PDF） →
-                </a>
-              </div>
+              <a class="feature__more" href="works/cross-notes.html">詳しく見る</a>
             </div>
+          </article>
+
+          <div class="products__more">
+            <p>このほか、生成AIを使って作った「身の回りの困りごとを解決するアプリ」5つも、制作物一覧で紹介しています。</p>
+            <a class="btn btn--primary" href="works/index.html">制作物一覧を見る</a>
           </div>
         </div>
       </section>
 
       <!-- ===== スキル ===== -->
-      <section id="skills" class="section section--alt">
+      <section id="skills" class="section">
         <div class="container">
-          <h2 class="section__title">スキル・使用技術</h2>
-          <div class="skills">
-            <div class="skill">
-              <h3>Python</h3>
+          <h2 class="section__title"><span class="section__en" lang="en">Skills</span>スキル・使用技術</h2>
+          <div class="skill-rows">
+            <div class="skill-row">
+              <h3 class="skill-row__title">言語</h3>
+              <ul class="skills">
+                <li>Python</li>
+                <li>C#</li>
+                <li>JavaScript</li>
+                <li>C</li>
+                <li>C++</li>
+                <li>Java</li>
+              </ul>
             </div>
-            <div class="skill">
-              <h3>C / C++</h3>
-            </div>
-            <div class="skill">
-              <h3>Java</h3>
-            </div>
-            <div class="skill">
-              <h3>C#（Unity）</h3>
+            <div class="skill-row">
+              <h3 class="skill-row__title">ライブラリ・ツール</h3>
+              <ul class="skills">
+                <li>Unity</li>
+                <li>pygame</li>
+                <li>PyQt</li>
+                <li>TensorFlow</li>
+                <li>Git / GitHub</li>
+                <li>Claude Code</li>
+                <li>ChatGPT</li>
+                <li>Gemini</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ===== 連絡先 ===== -->
-      <section id="contact" class="section">
-        <div class="container container--center">
-          <h2 class="section__title">連絡先</h2>
-          <div class="contact">
-            <div class="contact__item">
-              <span class="contact__label">連絡はこちらから</span>
-              <a class="btn btn--primary" href="mailto:ilc54614@kwansei.ac.jp"
-                >ilc54614@kwansei.ac.jp</a
-              >
-            </div>
-            <div class="contact__item">
-              <span class="contact__label">GitHub</span>
-              <a
-                class="btn btn--ghost"
-                href="https://github.com/buroido"
-                target="_blank"
-                rel="noopener"
-                >github.com/buroido</a
-              >
-            </div>
-          </div>
+      <section id="contact" class="section section--alt">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Contact</span>連絡先</h2>
+          <dl class="contact">
+            <dt>メール</dt>
+            <dd><a href="mailto:ilc54614@kwansei.ac.jp">ilc54614@kwansei.ac.jp</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/buroido" target="_blank" rel="noopener">github.com/buroido</a></dd>
+          </dl>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>&copy; 2026 USAMI. Built with GitHub Pages.</p>
+      <p>&copy; 2026 Usami Tsubasa. Built with GitHub Pages.</p>
     </footer>
   </body>
 </html>

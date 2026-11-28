@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>クロスノーツ | 宇佐見 飛翔</title>
+    <meta
+      name="description"
+      content="異なるインターフェース同士で対戦できる音楽ゲーム「クロスノーツ」の紹介。制作の動機と工夫した点。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- ===== ナビ ===== -->
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">宇佐見 飛翔</a>
+        <nav class="nav__links" aria-label="サイト内の移動">
+          <a href="../index.html#about">自己紹介</a>
+          <a href="../index.html#education">学歴</a>
+          <a href="../index.html#research">研究</a>
+          <a href="index.html" class="is-current">制作物</a>
+          <a href="../index.html#skills">スキル</a>
+          <a href="../index.html#contact">連絡先</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== 作品の概要 ===== -->
+    <section class="work-hero">
+      <div class="container">
+        <p class="crumb">
+          <a href="../index.html">トップ</a><span>/</span
+          ><a href="index.html">制作物一覧</a><span>/</span
+          >クロスノーツ
+        </p>
+        <p class="work-hero__tech">Python / pygame / GRU（TensorFlow）</p>
+        <h1 class="work-hero__title">クロスノーツ</h1>
+        <p class="work-hero__lead">
+          <strong>操作感の違う2つのプレイスタイルで対戦できる</strong>音楽ゲームです。ノーツが上から流れる形式と横から流れる形式を用意し、2人プレイでは1人ずつ好きな方を選んで同じ曲で競えます。譜面は MIDI データから自動で生成するので、MIDI があればどんな曲でも遊べます。
+        </p>
+
+        <dl class="facts">
+          <dt>種類</dt>
+          <dd>音楽ゲーム（1人プレイ／2人対戦）</dd>
+          <dt>使用技術</dt>
+          <dd>Python / pygame（pygame.midi・pygame.mixer）/ mido / NumPy / threading ／ 譜面生成：TensorFlow（GRU）</dd>
+          <dt>発表</dt>
+          <dd>
+            情報処理学会 研究報告エンタテインメントコンピューティング（EC）Vol.2025-EC-75（共著：平野砂峰旅・片寄晴弘）
+          </dd>
+        </dl>
+
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/Ce_YUEbF37Q"
+            title="クロスノーツ デモ動画"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- ===== 動機 ===== -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Motivation</span>作ったきっかけ</h2>
+          <div class="motive">
+            <p class="motive__quote">
+              好きな音楽ゲームが違う人同士でも、一緒に遊べるゲームがあったらいいのに。
+            </p>
+            <p>
+              音楽ゲームは、タイミングよく叩けたかを点数にして自己ベストを目指す<strong>スコアアタック型</strong>が主流です。そのため一つの作品をやり込む遊び方になりやすく、<strong>作品ごとに操作の仕方もユーザも分かれてしまいます</strong>。普段遊んでいる作品が違う人同士では、お互いが楽しめるゲームを一緒に遊ぶのが難しいのが現状です。
+            </p>
+            <p>
+              そこで、よく知られた2つの操作スタイルを1つのゲームに入れ、<strong>それぞれが得意なスタイルを選んだまま対戦できる</strong>ようにしました。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 工夫 ===== -->
+      <section class="section section--alt">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
+
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">操作スタイルの違う2人による、同じ曲での対戦</h3>
+              <p>
+                画面を左右に分け、1人ずつ好きなスタイルを選んでプレイします。上から流れる形式は4レーンを押し分け、横から流れる形式は赤と青の2種類を叩き分けます。
+              </p>
+              <p>
+                操作が違っても勝敗を比べられるよう、競う項目を<strong>最大コンボ数・JUST数・合計HIT数・サドンデス</strong>の4つから選べるようにしました。勝ち負けを決めずに一緒に遊ぶモードや、1人プレイも用意しています。
+              </p>
+            </div>
+            <figure class="shot">
+              <img
+                src="../images/cross-notes/battle.jpg"
+                alt="画面の左半分が上から流れる4レーン形式、右半分が横から流れる2色形式の、2人対戦中の画面"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption>2人対戦。左は上から流れる形式、右は横から流れる形式</figcaption>
+            </figure>
+          </div>
+
+          <div class="point point--flip">
+            <div class="point__body">
+              <h3 class="point__title">MIDI からの譜面の自動生成と、難易度の作り分け</h3>
+              <p>
+                MIDI の note on の情報から譜面を作ります。ただし全部の音を使うと難しすぎるため、<strong>楽器を2つに絞り、音の高さが平均以上の音だけを使う</strong>ようにしました。
+              </p>
+              <p>
+                難易度は、一定の時間幅に入るノーツを1つにまとめることで作り分けています。<strong>時間幅は Easy 0.5秒／Normal 0.15秒／Hard 0.1秒</strong>で、幅が広いほどノーツが減ってやさしくなります。
+              </p>
+            </div>
+            <figure class="shot">
+              <img
+                src="../images/cross-notes/difficulty.jpg"
+                alt="難易度選択画面。Easy・Normal・Hard の3段階と、それぞれのノーツ数が表示されている"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption>難易度の選択画面</figcaption>
+            </figure>
+          </div>
+
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">実際の譜面を学習した GRU による、レーンの配置</h3>
+              <p>
+                ノーツをどのレーンに置くかを決めるために、人が作った実際の譜面（osu!mania 4K）を教師データにして <strong>GRU</strong> を学習させ、人の手に近いレーンの配置を生成する仕組みを作りました。
+              </p>
+              <p>
+                直前までのレーンの分布と音符の間隔から、次のレーンを予測します。次のレーンの的中率は、「直前の1手だけを見る方法」（一次マルコフ連鎖）を上回りました。ゲームの中から <code>temperature</code> を変えて、配置の揺らぎ具合も調整できます。
+              </p>
+              <div class="stats" aria-label="次のレーンの的中率">
+                <div class="stat">
+                  <span class="stat__value">50.4%</span>
+                  <span class="stat__label">一次マルコフ連鎖</span>
+                </div>
+                <div class="stat stat--best">
+                  <span class="stat__value">67.9%</span>
+                  <span class="stat__label">GRU</span>
+                </div>
+              </div>
+            </div>
+            <figure class="shot">
+              <img
+                src="../images/cross-notes/vertical.jpg"
+                alt="上から流れる4レーン形式のプレイ画面"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption>GRU が配置したレーンで遊ぶ、上から流れる形式（D / F / J / K の4レーン）</figcaption>
+            </figure>
+          </div>
+
+          <h3 class="sub__title">そのほかの画面</h3>
+          <div class="gallery">
+            <figure class="shot">
+              <img
+                src="../images/cross-notes/horizontal.jpg"
+                alt="横から流れる2色形式のプレイ画面"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption>横から流れる形式（F・J が赤、D・K が青）</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="../images/cross-notes/result.jpg"
+                alt="リザルト画面。ランク、達成率、JUST・GOOD・MISS の数、最大コンボが表示されている"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption>リザルト画面</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 関連リンク ===== -->
+      <section class="section section--links" id="links">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Links</span>関連リンク</h2>
+          <div class="rel-links">
+            <a class="rel-link" href="https://github.com/buroido/cross-notes" target="_blank" rel="noopener">
+              <span class="rel-link__name">GitHub</span>
+              <span class="rel-link__desc">ソースコード</span>
+              <span class="rel-link__host">github.com/buroido/cross-notes</span>
+            </a>
+            <a class="rel-link" href="../papers/ec2025-75.pdf">
+              <span class="rel-link__name rel-link__name--file">発表論文（PDF）</span>
+              <span class="rel-link__desc">情報処理学会 研究報告 EC Vol.2025-EC-75</span>
+              <span class="rel-link__host">このサイト内のPDF</span>
+            </a>
+            <a class="rel-link" href="https://ipsj.ixsq.nii.ac.jp/records/2001372" target="_blank" rel="noopener">
+              <span class="rel-link__name">論文の掲載ページ</span>
+              <span class="rel-link__desc">情報処理学会 電子図書館</span>
+              <span class="rel-link__host">ipsj.ixsq.nii.ac.jp</span>
+            </a>
+            <a class="rel-link" href="https://youtu.be/Ce_YUEbF37Q" target="_blank" rel="noopener">
+              <span class="rel-link__name">デモ動画</span>
+              <span class="rel-link__desc">YouTube のデモ動画</span>
+              <span class="rel-link__host">youtube.com</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 前後の制作物 ===== -->
+      <nav class="section section--pager" aria-label="前後の制作物">
+        <div class="container pager">
+            <a class="pager__prev" href="breakgate.html"><small>前の制作物</small>ブレイクゲート</a>
+            <a class="pager__next" href="index.html"><small>一覧に戻る</small>制作物一覧</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Usami Tsubasa. Built with GitHub Pages.</p>
+    </footer>
+    <script src="../zoom.js"></script>
+  </body>
+</html>

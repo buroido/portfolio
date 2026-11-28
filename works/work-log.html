@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>作業タイムカード | 宇佐見 飛翔</title>
+    <meta name="description" content="ボタン1つで行動を記録し、グラフで見返せる「作業タイムカード」の紹介。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- ===== ナビ ===== -->
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">宇佐見 飛翔</a>
+        <nav class="nav__links" aria-label="サイト内の移動">
+          <a href="../index.html#about">自己紹介</a>
+          <a href="../index.html#education">学歴</a>
+          <a href="../index.html#research">研究</a>
+          <a href="index.html" class="is-current">制作物</a>
+          <a href="../index.html#skills">スキル</a>
+          <a href="../index.html#contact">連絡先</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== 作品の概要 ===== -->
+    <section class="work-hero">
+      <div class="container">
+        <p class="crumb">
+          <a href="../index.html">トップ</a><span>/</span
+          ><a href="index.html">制作物一覧</a><span>/</span
+          >作業タイムカード
+        </p>
+        <p class="work-hero__tech">HTML / CSS / JavaScript</p>
+        <h1 class="work-hero__title">作業タイムカード</h1>
+        <p class="work-hero__lead">
+          「開始」「終了」を押すだけで作業の時間を記録し、<strong>グラフで見返せるタイムカード</strong>です。PCとスマホのどちらで記録しても、同じ内容に自動でそろいます。
+        </p>
+
+        <dl class="facts">
+          <dt>種類</dt>
+          <dd>作業時間の記録・見返しアプリ（Web・PCとスマホで同期・紙のタイムカード風のデザイン）</dd>
+          <dt>使用技術</dt>
+          <dd>HTML / CSS / JavaScript（1ファイル）/ SVG（グラフ）/ Claude のアーティファクト機能（データの保存・同期）</dd>
+          <dt>生成AI</dt>
+          <dd>生成AIを使って開発（何を作るか・使いやすさ・データの扱いは自分で判断）</dd>
+        </dl>
+        <figure class="shot work-hero__shot">
+          <img src="../images/apps/worklog-summary-desktop.jpg" alt="作業タイムカードの「記録を見る」画面。月の合計作業時間、作業内容の割合を示す円グラフ、日ごとの作業時間の積み上げ棒グラフがある" width="2000" height="1636" />
+          <figcaption>「記録を見る」の画面。月の合計と、作業内容の割合、日ごとの作業時間を表示</figcaption>
+        </figure>
+        <p class="shot-note">※このページの画面のデータは、すべてデモ用です。</p>
+      </div>
+    </section>
+
+    <main>
+      <!-- ===== 動機 ===== -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Motivation</span>作ったきっかけ</h2>
+          <div class="motive">
+            <p class="motive__quote">自分の行動の記録を、Webで気楽につけて見返したい。</p>
+          </div>
+        </div>
+      </section>
+      <!-- ===== 工夫 ===== -->
+      <section class="section section--alt">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">PCとスマホで同時に記録しても、消えず重ならない保存の仕組み</h3>
+              <p>記録は1件ずつ別々のデータとして保存しているので、別の端末で同時に記録しても、<strong>互いに上書きして消してしまうことがありません</strong>。</p>
+              <p>記録のIDを「開始した時刻」から決めているため、2台で同時に「終了」を押しても記録は1件にまとまります。記録中の作業も専用のデータとして持っているので、PCで始めた作業をスマホで終えられます。</p>
+            </div>
+            <figure class="shot shot--tall">
+              <img src="../images/apps/worklog-punch-mobile.jpg" alt="作業タイムカードのスマホの打刻画面。記録中の作業の経過時間と終了ボタン、今日の記録の一覧がある" width="900" height="1947" loading="lazy" />
+              <figcaption>スマホの打刻画面</figcaption>
+            </figure>
+          </div>
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">今の記録を消さない、バックアップからの復元</h3>
+              <p>すべての記録を、バックアップとしてファイルに保存できます。そのファイルから戻すときは、<strong>今ある記録を消さずに、足りない記録だけを追加</strong>します。</p>
+              <p>Excelで開ける形式での書き出しもできます。</p>
+            </div>
+          </div>
+          <div class="point point--flip">
+            <div class="point__body">
+              <h3 class="point__title">記録をグラフで見返せる画面</h3>
+              <p>月の合計・作業した日数・1日あたりの時間に加えて、作業内容の割合を円グラフで、日ごとの時間を棒グラフで表示します。</p>
+              <p>棒を押すと、その日の0〜24時の行動が時間割のように並びます。</p>
+            </div>
+            <figure class="shot shot--tall">
+              <img src="../images/apps/worklog-day.jpg" alt="1日の行動を0時から24時まで縦に並べた画面。授業・研究・就活の時間帯が色分けされた帯で表示されている" width="900" height="1111" loading="lazy" />
+              <figcaption>棒を押したときの、1日の行動（0〜24時）</figcaption>
+            </figure>
+          </div>
+
+          
+        </div>
+      </section>
+
+      <!-- ===== 前後の制作物 ===== -->
+      <nav class="section section--pager" aria-label="前後の制作物">
+        <div class="container pager">
+            <a class="pager__prev" href="dashboard.html"><small>前の制作物</small>選考ダッシュボード</a>
+            <a class="pager__next" href="atode-miru.html"><small>次の制作物</small>あとで見る帳</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Usami Tsubasa. Built with GitHub Pages.</p>
+    </footer>
+    <script src="../zoom.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>キャラアトリエ | 宇佐見 飛翔</title>
+    <meta name="description" content="キャラ案から、ポーズや表情の違うイラストを試せる制作ツール「キャラアトリエ」の紹介。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- ===== ナビ ===== -->
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">宇佐見 飛翔</a>
+        <nav class="nav__links" aria-label="サイト内の移動">
+          <a href="../index.html#about">自己紹介</a>
+          <a href="../index.html#education">学歴</a>
+          <a href="../index.html#research">研究</a>
+          <a href="index.html" class="is-current">制作物</a>
+          <a href="../index.html#skills">スキル</a>
+          <a href="../index.html#contact">連絡先</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== 作品の概要 ===== -->
+    <section class="work-hero">
+      <div class="container">
+        <p class="crumb">
+          <a href="../index.html">トップ</a><span>/</span
+          ><a href="index.html">制作物一覧</a><span>/</span
+          >キャラアトリエ
+        </p>
+        <p class="work-hero__tech">Node.js / OpenAI Images API / ComfyUI</p>
+        <h1 class="work-hero__title">キャラアトリエ</h1>
+        <p class="work-hero__lead">
+          キャラ案から、<strong>ポーズや表情の違うイラストを試せる制作ツール</strong>です。キャラクター案の画像を読み込み、ポーズ・構図・表情を選ぶと、そのキャラクターの別のイラストを生成します。参照画像と生成結果を並べて見比べられ、気に入ったものは印刷できるサイズで書き出せます。
+        </p>
+
+        <dl class="facts">
+          <dt>種類</dt>
+          <dd>イラスト制作支援ツール（Web）</dd>
+          <dt>使用技術</dt>
+          <dd>Node.js（外部ライブラリなし）/ HTML・CSS・JavaScript / OpenAI Images API / ComfyUI・FLUX.2 [klein]（PCでの画像生成）</dd>
+          <dt>生成AI</dt>
+          <dd>ChatGPT で制作</dd>
+        </dl>
+        <figure class="shot work-hero__shot">
+          <img src="../images/apps/atelier-desktop.jpg" alt="キャラアトリエのPC画面。左にポーズ・構図・表情の選択ボタン、中央に参照画像と生成結果のイラストが並び、右に生成履歴がある" width="2000" height="1347" />
+          <figcaption>PCの画面。左が条件の選択、中央が参照画像と生成結果の比較</figcaption>
+        </figure>
+        <p class="shot-note">※このページのサンプルのイラストは、AIで作ったものです。</p>
+      </div>
+    </section>
+
+    <main>
+      <!-- ===== 動機 ===== -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Motivation</span>作ったきっかけ</h2>
+          <div class="motive">
+            <p class="motive__quote">イラストを制作するうえで、気軽にイラストをアップロードして、表情などの検討を画像生成で行いたい。</p>
+          </div>
+        </div>
+      </section>
+      <!-- ===== 工夫 ===== -->
+      <section class="section section--alt">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">クラウドと自分のPC、どちらでも使える画像生成</h3>
+              <p>画像の生成は、クラウドの OpenAI API と、<strong>自分のPCで動かす画像生成（ComfyUI と FLUX.2 [klein]）</strong>のどちらでも行えます。</p>
+              <p>PCで生成するときはAPIキーが要らず、参照画像も生成の処理もPCの外に出ません。</p>
+            </div>
+          </div>
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">利用者のキーと履歴をサイト側に残さない公開版</h3>
+              <p>公開版では、利用者が自分のAPIキーを使います。<strong>キーはどこにも保存せず</strong>、ページを開いている間だけ持ち、生成するときにだけサイトのサーバーを通して OpenAI へ送ります。</p>
+              <p>作った画像の履歴と参照画像は、<strong>利用者のブラウザの中だけに保存</strong>します。</p>
+            </div>
+          </div>
+          <div class="point point--flip">
+            <div class="point__body">
+              <h3 class="point__title">ボタンを選ぶだけの指示</h3>
+              <p>ポーズ・構図・表情・絵柄はボタンから選ぶだけで指定できます。ぴったりのものがないときは「該当なし」を選んで、自由に書き込めます。</p>
+              <p>履歴から、以前の参照画像と設定を呼び戻すこともできます。</p>
+            </div>
+            <figure class="shot">
+              <img src="../images/apps/atelier-compare.jpg" alt="参照画像（全身の立ち姿のキャラクター案）と、生成結果（振り向いて笑う同じキャラクターのバストアップ）を左右に並べた比較プレビュー" width="1600" height="1067" loading="lazy" />
+              <figcaption>左が参照画像、右が生成結果（振り向き・バストアップ・笑顔）</figcaption>
+            </figure>
+          </div>
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">部分的な微調整と、背景の透過</h3>
+              <p>生成した画像のうち変えたい箇所を指定して、<strong>修正版を重ねて生成</strong>できます。修正前と修正後を並べて確かめられ、各段階は別の履歴として残るので、以前の版から別の修正も試せます。</p>
+              <p>背景を透過したPNGでの生成にも対応し、印刷用に書き出すときも透過を保ちます。</p>
+            </div>
+          </div>
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">印刷用のサイズでの書き出し</h3>
+              <p>A4・B5・A5・色紙・はがきなどの用紙を選ぶと、生成した画像を<strong>300dpiの印刷用の大きさ</strong>で書き出します。</p>
+              <p>縦横の比率が合わないときは、中央を基準に端を切りそろえます。</p>
+            </div>
+          </div>
+
+          
+        </div>
+      </section>
+
+      <!-- ===== 関連リンク ===== -->
+      <section class="section section--links" id="links">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Links</span>関連リンク</h2>
+          <div class="rel-links">
+            <a class="rel-link" href="https://character-atelier-public-mwyxsnaj.tsubasausami.chatgpt.site" target="_blank" rel="noopener">
+              <span class="rel-link__name">公開版</span>
+              <span class="rel-link__desc">ブラウザで使える公開版（生成には自分の OpenAI APIキーが必要。サンプルはキーなしで閲覧可）</span>
+              <span class="rel-link__host">character-atelier-public…chatgpt.site</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 前後の制作物 ===== -->
+      <nav class="section section--pager" aria-label="前後の制作物">
+        <div class="container pager">
+            <a class="pager__prev" href="index.html"><small>一覧に戻る</small>制作物一覧</a>
+            <a class="pager__next" href="my-newsletter.html"><small>次の制作物</small>My Newsletter</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Usami Tsubasa. Built with GitHub Pages.</p>
+    </footer>
+    <script src="../zoom.js"></script>
+  </body>
+</html>

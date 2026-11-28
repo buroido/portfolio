@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>選考ダッシュボード | 宇佐見 飛翔</title>
+    <meta name="description" content="就職活動の予定と選考状況を1画面で見られる「選考ダッシュボード」の紹介。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- ===== ナビ ===== -->
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">宇佐見 飛翔</a>
+        <nav class="nav__links" aria-label="サイト内の移動">
+          <a href="../index.html#about">自己紹介</a>
+          <a href="../index.html#education">学歴</a>
+          <a href="../index.html#research">研究</a>
+          <a href="index.html" class="is-current">制作物</a>
+          <a href="../index.html#skills">スキル</a>
+          <a href="../index.html#contact">連絡先</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== 作品の概要 ===== -->
+    <section class="work-hero">
+      <div class="container">
+        <p class="crumb">
+          <a href="../index.html">トップ</a><span>/</span
+          ><a href="index.html">制作物一覧</a><span>/</span
+          >選考ダッシュボード
+        </p>
+        <p class="work-hero__tech">Python / HTML / CSS / JavaScript</p>
+        <h1 class="work-hero__title">選考ダッシュボード</h1>
+        <p class="work-hero__lead">
+          就職活動の<strong>予定と、会社ごとの選考状況を1画面で見られる</strong>自分用のダッシュボードです。カレンダーの面接・説明会・締切を日付順に並べ、それぞれにその会社の今の選考状況を添えて表示します。PCとスマホのどちらでも見られます。
+        </p>
+
+        <dl class="facts">
+          <dt>種類</dt>
+          <dd>就職活動の予定・選考状況の一覧（自分用）</dd>
+          <dt>使用技術</dt>
+          <dd>Python（openpyxl）/ HTML / CSS / JavaScript ／ 元のデータ：Excel の選考状況の表・Google カレンダー</dd>
+          <dt>生成AI</dt>
+          <dd>生成AIを使って開発（毎日の更新も、Claude が Gmail とカレンダーを読んで自動で実行）</dd>
+          <dt>公開</dt>
+          <dd>非公開（実際の会社名や選考状況を含むため、自分だけが見られる形で使用）</dd>
+        </dl>
+        <figure class="shot work-hero__shot">
+          <img src="../images/apps/dashboard-date-desktop.jpg" alt="選考ダッシュボードの「日付順」の画面。今日の欄が黄色く強調され、日付ごとに面接・説明会・締切の予定が色分けされて並び、各予定の下にその会社の現在の選考状況が表示されている" width="2000" height="1318" />
+          <figcaption>「日付順」の画面。予定ごとに、その会社の今の選考状況（現在地）を表示</figcaption>
+        </figure>
+        <p class="shot-note">※このページの画面は、架空の会社と予定で作ったデモ用です。</p>
+      </div>
+    </section>
+
+    <main>
+      <!-- ===== 動機 ===== -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Motivation</span>作ったきっかけ</h2>
+          <div class="motive">
+            <p class="motive__quote">就活の情報を一か所でチェックしたい。</p>
+          </div>
+        </div>
+      </section>
+      <!-- ===== 工夫 ===== -->
+      <section class="section section--alt">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">予定と選考状況を日付順にまとめた1画面</h3>
+              <p>カレンダーにある就活の予定を日付ごとに並べ、それぞれに<strong>その会社の今の選考状況</strong>を添えます。予定を見るだけで「どの会社の、どの段階の予定か」が分かります。</p>
+              <p>締切・面接・説明会は色で分け、今日の欄は目立たせ、「あと4日」のように残りの日数も出します。まだ日付の決まっていない選考中の会社も、下にまとめて表示します。</p>
+            </div>
+            <figure class="shot shot--tall">
+              <img src="../images/apps/dashboard-date-mobile.jpg" alt="選考ダッシュボードのスマホ画面。日付順に予定が縦に並び、今日の欄が黄色く強調されている" width="900" height="1948" loading="lazy" />
+              <figcaption>スマホの画面</figcaption>
+            </figure>
+          </div>
+
+          <div class="point point--flip">
+            <div class="point__body">
+              <h3 class="point__title">選考の段階ごとの会社の一覧</h3>
+              <p>「会社別」に切り替えると、会社を<strong>面接・選考中／提出済・結果待ち／説明会・接触</strong>の段階ごとに並べます。</p>
+              <p>段階は、表に書いた選考状況の文章から自動で振り分けます。終わった会社や未応募の会社は、必要なときだけ表示できます。</p>
+            </div>
+            <figure class="shot">
+              <img src="../images/apps/dashboard-company-desktop.jpg" alt="選考ダッシュボードの「会社別」の画面。面接・選考中、提出済・結果待ち、説明会・接触の3列に会社のカードが並んでいる" width="2000" height="794" loading="lazy" />
+              <figcaption>「会社別」の画面</figcaption>
+            </figure>
+          </div>
+
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">見落としに気づける印</h3>
+              <p>連絡がメールではなくLINEや採用サイトに来る会社には印を付け、メールだけ見て見落とさないようにしています。選考中なのに<strong>14日以上状況が更新されていない会社</strong>にも印が付きます。</p>
+              <p>スマホで数日後に開いたときなど、表示しているデータが古い場合は、見出しにそのことを出します。</p>
+            </div>
+          </div>
+
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">毎日の自動更新</h3>
+              <p>毎日、Claude が Gmail とカレンダーを読んで選考状況の表を更新し、そのあとダッシュボードを作り直します。<strong>メールで届いた合否や日程が、翌日までには画面に反映されます</strong>。</p>
+              <p>スマホからは、自分のアカウントだけが開ける非公開のページで見ています。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 前後の制作物 ===== -->
+      <nav class="section section--pager" aria-label="前後の制作物">
+        <div class="container pager">
+            <a class="pager__prev" href="my-newsletter.html"><small>前の制作物</small>My Newsletter</a>
+            <a class="pager__next" href="work-log.html"><small>次の制作物</small>作業タイムカード</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Usami Tsubasa. Built with GitHub Pages.</p>
+    </footer>
+    <script src="../zoom.js"></script>
+  </body>
+</html>

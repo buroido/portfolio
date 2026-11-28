@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ブレイクゲート | 宇佐見 飛翔</title>
+    <meta
+      name="description"
+      content="ゲームを使って休憩への移行を促すポモドーロタイマー「ブレイクゲート」の紹介。制作の動機と工夫した点。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- ===== ナビ ===== -->
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">宇佐見 飛翔</a>
+        <nav class="nav__links" aria-label="サイト内の移動">
+          <a href="../index.html#about">自己紹介</a>
+          <a href="../index.html#education">学歴</a>
+          <a href="../index.html#research">研究</a>
+          <a href="index.html" class="is-current">制作物</a>
+          <a href="../index.html#skills">スキル</a>
+          <a href="../index.html#contact">連絡先</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== 作品の概要 ===== -->
+    <section class="work-hero">
+      <div class="container">
+        <p class="crumb">
+          <a href="../index.html">トップ</a><span>/</span
+          ><a href="index.html">制作物一覧</a><span>/</span
+          >ブレイクゲート
+        </p>
+        <p class="work-hero__tech">Python / PyQt5</p>
+        <h1 class="work-hero__title">ブレイクゲート</h1>
+        <p class="work-hero__lead">
+          ゲームを使って<strong>休憩への移行を促す</strong>ポモドーロタイマーです。作業時間が終わると、選んでおいたミニゲームが画面に現れます。休憩を「お願い」するのではなく、遊びたくなる気持ちで休憩に入れるようにしました。
+        </p>
+
+        <dl class="facts">
+          <dt>種類</dt>
+          <dd>Windows 常駐型の休憩移行支援アプリ</dd>
+          <dt>使用技術</dt>
+          <dd>Python 3.11 / PyQt5 / mido（MIDI解析）/ pygame.midi（MIDI出力）/ Win32 API / PyInstaller</dd>
+          <dt>規模・期間</dt>
+          <dd>約1,000行／約3か月</dd>
+          <dt>体制</dt>
+          <dd>企画から実装・デバッグまで自分で担当（もう1名のメンバーから制作への助言あり）</dd>
+          <dt>出展</dt>
+          <dd>ヒーローズ・リーグ2025</dd>
+        </dl>
+
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/J63iC3cDdlc"
+            title="ブレイクゲート デモ動画"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- ===== 動機 ===== -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Motivation</span>作ったきっかけ</h2>
+          <div class="motive">
+            <p class="motive__quote">
+              休憩を取らずに作業し続けてしまう。タイマーを使っても無視してしまう。
+            </p>
+            <p>
+              これは私自身の悩みでした。ポモドーロタイマーは休憩時間になっても通知を閉じられるので、「キリのいいところまで」と作業を続けて、結局休まずに終わってしまいます。かといって、画面を止めて強制的に休ませるだけでは「休まされている」感覚が残ります。
+            </p>
+            <p>
+              そこで、<strong>「インタラクティブな通知であれば休憩への移行を促進できる」</strong>という先行研究の知見をもとに要件を整理しました。休憩を義務にするのではなく、<strong>「ゲームをやりたい」という気持ちで自然に休憩へ移れる</strong>仕組みを目指して作りました。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 工夫 ===== -->
+      <section class="section section--alt">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
+
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">割り込みすぎない「半透明のプレビュー」</h3>
+              <p>
+                作業時間が終わると、ゲームが半透明で表示されます。この段階では<strong>ゲームは入力を受け付けない</strong>ので、そのまま作業を続けられます。
+              </p>
+              <p>
+                後ろでゲームが進んでいくのが見えるので、自然と遊びたくなります。画面右上の［休憩を開始する］を押した時点で初めて不透明になり、操作できるようになります。<strong>「やらされる休憩」にせず、キリのいいところで自分から休憩に入れる</strong>ようにしました。
+              </p>
+            </div>
+            <figure class="shot">
+              <img
+                src="../images/breakgate/preview.jpg"
+                alt="作業中のWord画面の上に、テトリスが半透明で重なって表示され、右上に「休憩を開始する」ボタンがある"
+                width="1590"
+                height="975"
+                loading="lazy"
+              />
+              <figcaption>作業画面の上にテトリスが半透明で重なった状態。右上は［休憩を開始する］ボタン</figcaption>
+            </figure>
+          </div>
+
+          <div class="point point--flip">
+            <div class="point__body">
+              <h3 class="point__title">画面が透けて作業に戻れる、休憩の終わり方</h3>
+              <p>
+                休憩の終わりがブツ切りだと、作業に戻りにくくなります。そこで残り1分になると、ゲーム画面の不透明度を <code>1.0</code> から <code>0.1</code> まで少しずつ下げ、<strong>下の作業画面が透けて見えてくる</strong>ようにしました。
+              </p>
+              <p>
+                休憩に入るときと終わるときの両方で、画面の見せ方によって切り替えを支えています。
+              </p>
+            </div>
+            <figure class="shot">
+              <img
+                src="../images/breakgate/tetris.jpg"
+                alt="休憩中に全画面で表示されたテトリスと、右上の残り時間タイマー"
+                width="1440"
+                height="975"
+                loading="lazy"
+              />
+              <figcaption>休憩中に全画面で遊ぶゲーム。右上は休憩の残り時間</figcaption>
+            </figure>
+          </div>
+
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">自分で選べる、休憩中のモード</h3>
+              <p>
+                休憩中のモードは、MIDIリズムゲーム・テトリス・任意のスクリプト実行・アプリ実行・ホワイトアウト（画面を白くして休む）から選べます。
+              </p>
+              <p>
+                リズムゲームは、選んだ曲の <code>.mid</code> を解析して<strong>譜面を自動で生成</strong>します。一定の時間幅ごとにノーツを配置する方式で、Easy／Normal／Hard の3段階でノーツの密度を変えられます。
+              </p>
+            </div>
+            <figure class="shot">
+              <img
+                src="../images/breakgate/mode-select.jpg"
+                alt="「休憩後に何をしたい？」と聞くダイアログで、音楽ゲーム・テトリス・スクリプト実行・EXE実行を選べる"
+                width="1220"
+                height="620"
+                loading="lazy"
+              />
+              <figcaption>休憩中のモードを選ぶ画面</figcaption>
+            </figure>
+          </div>
+
+          <div class="point point--text">
+            <div class="point__body">
+              <h3 class="point__title">作業の邪魔をしないタイマー表示</h3>
+              <p>
+                作業中のタイマーは画面右上に常に表示しますが、<strong>フォーカスは奪いません</strong>。Win32 API の <code>SetWindowPos</code> を併用して最前面に置きつつ、裏で作業を続けながら残り時間を確認できるようにしました。
+              </p>
+              <p>
+                モニターが複数ある環境では、起動した画面にゲームとタイマーを表示し、ほかのモニターは白く覆って休憩に集中できるようにしています。
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== 関連リンク ===== -->
+      <section class="section section--links" id="links">
+        <div class="container">
+          <h2 class="section__title"><span class="section__en" lang="en">Links</span>関連リンク</h2>
+          <div class="rel-links">
+            <a class="rel-link" href="https://github.com/buroido/breakgate" target="_blank" rel="noopener">
+              <span class="rel-link__name">GitHub</span>
+              <span class="rel-link__desc">ソースコード・使い方（MITライセンス）</span>
+              <span class="rel-link__host">github.com/buroido/breakgate</span>
+            </a>
+            <a class="rel-link" href="https://protopedia.net/prototype/7729" target="_blank" rel="noopener">
+              <span class="rel-link__name">ProtoPedia</span>
+              <span class="rel-link__desc">作品ページ（ヒーローズ・リーグ2025出展）</span>
+              <span class="rel-link__host">protopedia.net</span>
+            </a>
+            <a class="rel-link" href="https://youtu.be/J63iC3cDdlc" target="_blank" rel="noopener">
+              <span class="rel-link__name">デモ動画</span>
+              <span class="rel-link__desc">YouTube のデモ動画</span>
+              <span class="rel-link__host">youtube.com</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 前後の制作物 ===== -->
+      <nav class="section section--pager" aria-label="前後の制作物">
+        <div class="container pager">
+            <a class="pager__prev" href="index.html"><small>一覧に戻る</small>制作物一覧</a>
+            <a class="pager__next" href="cross-notes.html"><small>次の制作物</small>クロスノーツ</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Usami Tsubasa. Built with GitHub Pages.</p>
+    </footer>
+    <script src="../zoom.js"></script>
+  </body>
+</html>
