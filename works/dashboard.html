@@ -37,7 +37,7 @@
         <p class="work-hero__tech">Python / HTML / CSS / JavaScript</p>
         <h1 class="work-hero__title">選考ダッシュボード</h1>
         <p class="work-hero__lead">
-          就職活動の<strong>予定と、会社ごとの選考状況を1画面で見られる</strong>自分用のダッシュボードです。カレンダーの面接・説明会・締切を日付順に並べ、それぞれにその会社の今の選考状況を添えて表示します。PCとスマホのどちらでも見られます。
+          就活の予定と、各社の選考状況をまとめて見られる自分用のページです。カレンダーの面接・説明会・締切を日付順に並べ、それぞれの横にその会社の今の状況を出しています。PCでもスマホでも見られます。
         </p>
 
         <dl class="facts">
@@ -46,9 +46,9 @@
           <dt>使用技術</dt>
           <dd>Python（openpyxl）/ HTML / CSS / JavaScript ／ 元のデータ：Excel の選考状況の表・Google カレンダー</dd>
           <dt>生成AI</dt>
-          <dd>生成AIを使って開発（毎日の更新も、Claude が Gmail とカレンダーを読んで自動で実行）</dd>
+          <dd>生成AIを使って開発（毎日の更新も Claude が担当）</dd>
           <dt>公開</dt>
-          <dd>非公開（実際の会社名や選考状況を含むため、自分だけが見られる形で使用）</dd>
+          <dd>非公開（実際の会社名や選考状況が入るため）</dd>
         </dl>
         <figure class="shot work-hero__shot">
           <img src="../images/apps/dashboard-date-desktop.jpg" alt="選考ダッシュボードの「日付順」の画面。今日の欄が黄色く強調され、日付ごとに面接・説明会・締切の予定が色分けされて並び、各予定の下にその会社の現在の選考状況が表示されている" width="2000" height="1318" />
@@ -74,9 +74,9 @@
           <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
           <div class="point">
             <div class="point__body">
-              <h3 class="point__title">予定と選考状況を日付順にまとめた1画面</h3>
-              <p>カレンダーにある就活の予定を日付ごとに並べ、それぞれに<strong>その会社の今の選考状況</strong>を添えます。予定を見るだけで「どの会社の、どの段階の予定か」が分かります。</p>
-              <p>締切・面接・説明会は色で分け、今日の欄は目立たせ、「あと4日」のように残りの日数も出します。まだ日付の決まっていない選考中の会社も、下にまとめて表示します。</p>
+              <h3 class="point__title">予定と選考状況を日付順に並べた画面</h3>
+              <p>カレンダーにある就活の予定を日付ごとに並べ、それぞれにその会社の今の状況を添えています。予定を見ただけで、どの会社のどの段階の話なのかが分かります。</p>
+              <p>締切・面接・説明会は色を分け、今日の欄を目立たせ、「あと4日」のように残りの日数も出します。日付がまだ決まっていない選考中の会社は、下にまとめています。</p>
             </div>
             <figure class="shot shot--tall">
               <img src="../images/apps/dashboard-date-mobile.jpg" alt="選考ダッシュボードのスマホ画面。日付順に予定が縦に並び、今日の欄が黄色く強調されている" width="900" height="1948" loading="lazy" />
@@ -87,11 +87,10 @@
           <div class="point point--flip">
             <div class="point__body">
               <h3 class="point__title">選考の段階ごとの会社の一覧</h3>
-              <p>「会社別」に切り替えると、会社を<strong>面接・選考中／提出済・結果待ち／説明会・接触</strong>の段階ごとに並べます。</p>
-              <p>段階は、表に書いた選考状況の文章から自動で振り分けます。終わった会社や未応募の会社は、必要なときだけ表示できます。</p>
+              <p>「会社別」に切り替えると、面接・選考中／提出済・結果待ち／説明会・接触の段階ごとに会社が並びます。段階は、表に書いた状況の文章から自動で振り分けています。</p>
             </div>
             <figure class="shot">
-              <img src="../images/apps/dashboard-company-desktop.jpg" alt="選考ダッシュボードの「会社別」の画面。面接・選考中、提出済・結果待ち、説明会・接触の3列に会社のカードが並んでいる" width="2000" height="794" loading="lazy" />
+              <img src="../images/apps/dashboard-company-desktop.jpg" alt="選考ダッシュボードの「会社別」の画面。面接・選考中、提出済・結果待ち、説明会・接触の3列に会社のカードが並んでいる" width="2000" height="1302" loading="lazy" />
               <figcaption>「会社別」の画面</figcaption>
             </figure>
           </div>
@@ -99,17 +98,37 @@
           <div class="point point--text">
             <div class="point__body">
               <h3 class="point__title">見落としに気づける印</h3>
-              <p>連絡がメールではなくLINEや採用サイトに来る会社には印を付け、メールだけ見て見落とさないようにしています。選考中なのに<strong>14日以上状況が更新されていない会社</strong>にも印が付きます。</p>
-              <p>スマホで数日後に開いたときなど、表示しているデータが古い場合は、見出しにそのことを出します。</p>
+              <p>連絡がメールではなくLINEや採用サイトに来る会社には印を付けて、メールだけ見て見落とさないようにしました。選考中なのに14日以上状況が変わっていない会社にも印が付きます。</p>
+              <p>スマホで数日後に開いたときなど、データが古い場合は見出しでそのことを知らせます。</p>
             </div>
           </div>
 
           <div class="point point--text">
             <div class="point__body">
               <h3 class="point__title">毎日の自動更新</h3>
-              <p>毎日、Claude が Gmail とカレンダーを読んで選考状況の表を更新し、そのあとダッシュボードを作り直します。<strong>メールで届いた合否や日程が、翌日までには画面に反映されます</strong>。</p>
-              <p>スマホからは、自分のアカウントだけが開ける非公開のページで見ています。</p>
+              <p>毎日、Claude が Gmail とカレンダーを読んで選考状況の表を直し、このページを作り直します。メールで届いた合否や日程は、翌日までには画面に出ます。スマホからは、自分のアカウントだけが開ける非公開のページで見ています。</p>
             </div>
+          </div>
+          <div class="point">
+            <div class="point__body">
+              <h3 class="point__title">スマホからの書き込み</h3>
+              <p>スマホのページから、会社への★や自分の優先度、メモ、予定の済み・見送り、やることを書き込めます。ページを作り直しても、書いた内容は消えません。</p>
+              <p>選考の結果は「反映待ち」に入れておくと、Claude が確認してから選考状況の表に反映します。</p>
+            </div>
+            <figure class="shot">
+              <img src="../images/apps/dashboard-req-desktop.jpg" alt="「反映待ち」の画面。デモソフト株式会社が通過したという報告が、反映待ちとして1件並んでいる" width="1600" height="433" loading="lazy" />
+              <figcaption>「反映待ち」の画面</figcaption>
+            </figure>
+          </div>
+          <div class="point point--flip">
+            <div class="point__body">
+              <h3 class="point__title">同じ画面で読める面接の対策メモ</h3>
+              <p>会社ごとの面接対策のメモを集めて、「対策」タブや会社のカードから読めるようにしました。面接の直前に、予定と対策を同じ画面で確かめられます。</p>
+            </div>
+            <figure class="shot">
+              <img src="../images/apps/dashboard-doc-desktop.jpg" alt="「対策」タブから開いた二次面接の対策メモ。一次面接からの申し送り、想定問答、逆質問が書かれている" width="1600" height="898" loading="lazy" />
+              <figcaption>「対策」タブから開いた対策メモ</figcaption>
+            </figure>
           </div>
         </div>
       </section>

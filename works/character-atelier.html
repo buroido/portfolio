@@ -37,7 +37,7 @@
         <p class="work-hero__tech">Node.js / OpenAI Images API / ComfyUI</p>
         <h1 class="work-hero__title">キャラアトリエ</h1>
         <p class="work-hero__lead">
-          キャラ案から、<strong>ポーズや表情の違うイラストを試せる制作ツール</strong>です。キャラクター案の画像を読み込み、ポーズ・構図・表情を選ぶと、そのキャラクターの別のイラストを生成します。参照画像と生成結果を並べて見比べられ、気に入ったものは印刷できるサイズで書き出せます。
+          キャラ案の画像から、ポーズや表情を変えたイラストを試せる制作ツールです。ポーズ・構図・表情・絵柄を選ぶと、同じキャラクターの別のイラストを生成します。元の画像と並べて見比べられ、気に入ったものは印刷用のサイズで書き出せます。
         </p>
 
         <dl class="facts">
@@ -49,7 +49,7 @@
           <dd>ChatGPT で制作</dd>
         </dl>
         <figure class="shot work-hero__shot">
-          <img src="../images/apps/atelier-desktop.jpg" alt="キャラアトリエのPC画面。左にポーズ・構図・表情の選択ボタン、中央に参照画像と生成結果のイラストが並び、右に生成履歴がある" width="2000" height="1347" />
+          <img src="../images/apps/atelier-desktop.jpg" alt="キャラアトリエのPC画面。左にポーズ・構図・表情・絵柄の設定、中央に参照画像と生成結果のイラストが並んでいる" width="2000" height="1417" />
           <figcaption>PCの画面。左が条件の選択、中央が参照画像と生成結果の比較</figcaption>
         </figure>
         <p class="shot-note">※このページのサンプルのイラストは、AIで作ったものです。</p>
@@ -72,41 +72,46 @@
           <h2 class="section__title"><span class="section__en" lang="en">Highlights</span>工夫した点</h2>
           <div class="point point--text">
             <div class="point__body">
-              <h3 class="point__title">クラウドと自分のPC、どちらでも使える画像生成</h3>
-              <p>画像の生成は、クラウドの OpenAI API と、<strong>自分のPCで動かす画像生成（ComfyUI と FLUX.2 [klein]）</strong>のどちらでも行えます。</p>
-              <p>PCで生成するときはAPIキーが要らず、参照画像も生成の処理もPCの外に出ません。</p>
+              <h3 class="point__title">クラウドでも自分のPCでも使える画像生成</h3>
+              <p>画像はクラウドの OpenAI API で作るほか、自分のPCで動かす ComfyUI と FLUX.2 [klein] でも作れます。PCで作るときはAPIキーがいらず、参照画像も外に出ません。</p>
             </div>
           </div>
           <div class="point point--text">
             <div class="point__body">
-              <h3 class="point__title">利用者のキーと履歴をサイト側に残さない公開版</h3>
-              <p>公開版では、利用者が自分のAPIキーを使います。<strong>キーはどこにも保存せず</strong>、ページを開いている間だけ持ち、生成するときにだけサイトのサーバーを通して OpenAI へ送ります。</p>
-              <p>作った画像の履歴と参照画像は、<strong>利用者のブラウザの中だけに保存</strong>します。</p>
+              <h3 class="point__title">キーと履歴をサイト側に残さない公開版</h3>
+              <p>誰でも使える公開版では、利用者が自分のAPIキーを入れて使います。キーはどこにも保存せず、ページを開いている間だけ持っておき、生成するときにサイトのサーバーを通して OpenAI へ送ります。作った画像の履歴も、利用者のブラウザの中にしか残りません。</p>
             </div>
           </div>
           <div class="point point--flip">
             <div class="point__body">
               <h3 class="point__title">ボタンを選ぶだけの指示</h3>
-              <p>ポーズ・構図・表情・絵柄はボタンから選ぶだけで指定できます。ぴったりのものがないときは「該当なし」を選んで、自由に書き込めます。</p>
-              <p>履歴から、以前の参照画像と設定を呼び戻すこともできます。</p>
+              <p>ポーズ・構図・表情・絵柄は、ボタンを選ぶだけで指定できます。ぴったりのものがなければ「該当なし」を選んで、自由に書き込めます。以前の参照画像と設定を、履歴から呼び戻すこともできます。</p>
             </div>
             <figure class="shot">
-              <img src="../images/apps/atelier-compare.jpg" alt="参照画像（全身の立ち姿のキャラクター案）と、生成結果（振り向いて笑う同じキャラクターのバストアップ）を左右に並べた比較プレビュー" width="1600" height="1067" loading="lazy" />
+              <img src="../images/apps/atelier-compare.jpg" alt="参照画像（全身の立ち姿のキャラクター案）と、生成結果（振り向いて笑う同じキャラクターのバストアップ）を左右に並べた比較プレビュー" width="1600" height="1066" loading="lazy" />
               <figcaption>左が参照画像、右が生成結果（振り向き・バストアップ・笑顔）</figcaption>
             </figure>
           </div>
           <div class="point point--text">
             <div class="point__body">
-              <h3 class="point__title">部分的な微調整と、背景の透過</h3>
-              <p>生成した画像のうち変えたい箇所を指定して、<strong>修正版を重ねて生成</strong>できます。修正前と修正後を並べて確かめられ、各段階は別の履歴として残るので、以前の版から別の修正も試せます。</p>
-              <p>背景を透過したPNGでの生成にも対応し、印刷用に書き出すときも透過を保ちます。</p>
+              <h3 class="point__title">ブラシで塗った範囲だけの修正と背景の透過</h3>
+              <p>変えたいところをブラシで塗ると、その部分だけを直した修正版が作れます。直す前と後を並べて比べられ、どの段階も履歴に残るので、前の版に戻って別の直し方も試せます。背景を透過したPNGでも作れます。</p>
             </div>
           </div>
           <div class="point point--text">
             <div class="point__body">
+              <h3 class="point__title">キャラごとのフォルダと2枚の見比べ</h3>
+              <p>生成する前にキャラの名前を入れておくと、そのキャラの履歴がまとまります。履歴から好きな2枚を選んで見比べたり、どの画像をもとに直したかをたどったりもできます。</p>
+            </div>
+          </div>
+          <figure class="shot">
+            <img src="../images/apps/atelier-history.jpg" alt="生成履歴の欄。キャラの絞り込み、2枚比較、残した画像、フォルダにまとめるのボタンと、修正の系統の表示がある" width="1600" height="371" loading="lazy" />
+            <figcaption>生成履歴の欄（キャラの絞り込み・2枚比較・フォルダへのまとめ・修正の系統）</figcaption>
+          </figure>
+          <div class="point point--text">
+            <div class="point__body">
               <h3 class="point__title">印刷用のサイズでの書き出し</h3>
-              <p>A4・B5・A5・色紙・はがきなどの用紙を選ぶと、生成した画像を<strong>300dpiの印刷用の大きさ</strong>で書き出します。</p>
-              <p>縦横の比率が合わないときは、中央を基準に端を切りそろえます。</p>
+              <p>A4やB5、色紙、はがきなどの用紙を選ぶと、300dpiの印刷用の大きさで書き出せます。縦横の比率が合わないときは、真ん中を基準に端を切りそろえます。</p>
             </div>
           </div>
 
